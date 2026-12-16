@@ -253,20 +253,26 @@
       <div class="container">
         <div class="contact-card reveal">
           <span class="eyebrow">Contact</span>
-          <h2>Let's work together</h2>
-          <p>Have a project in mind, or just want to say hi? My inbox is always open — I'll get back to you within a couple of days.</p>
-          <div class="contact-actions">
-            <!-- ✏️ EDIT: your email (also in the EMAIL constant at the bottom) -->
-            <a class="btn-primary magnetic" href="/cdn-cgi/l/email-protection#d7bfb2bbbbb897b2afb6baa7bbb2f9b4b8ba">✉️ Email me</a>
-            <button class="btn-outline magnetic" id="copy-email" type="button">📋 Copy email</button>
-          </div>
-          <!-- ✏️ EDIT: your social links -->
+          <h2>Send me a message</h2>
+          <p>Tell me a little about what you have in mind. Your email app will open with your message ready to send.</p>
+          <form class="contact-form" id="contact-form">
+            <div class="form-row">
+              <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Jane Smith" required maxlength="100"></label>
+              <label>Your email<input name="email" type="email" autocomplete="email" placeholder="jane@example.com" required maxlength="160"></label>
+            </div>
+            <label>Subject<input name="subject" type="text" placeholder="Project inquiry" required maxlength="150"></label>
+            <label>Message<textarea name="message" rows="5" placeholder="Write your message here…" required maxlength="5000"></textarea></label>
+            <div class="contact-actions">
+              <button class="btn-primary magnetic" type="submit">✉️ Prepare message <span>→</span></button>
+              <a class="btn-outline magnetic" href="mailto:alexcondiman9@gmail.com">Email directly</a>
+            </div>
+            <p class="form-note" id="form-status" role="status" aria-live="polite">This opens your default email app; it does not send anything without your confirmation.</p>
+          </form>
           <div class="socials">
             <a href="https://github.com/yourname" target="_blank" rel="noopener">GitHub ↗</a>
             <a href="https://linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a href="https://x.com/yourname" target="_blank" rel="noopener">X / Twitter ↗</a>
           </div>
-          <p id="copy-status" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
