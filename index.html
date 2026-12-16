@@ -55,7 +55,7 @@
           <p class="intro">I build fast, accessible websites and interfaces that feel effortless to use. Currently turning coffee into clean, thoughtful code.</p>
           <div class="hero-actions">
             <a class="btn-primary magnetic" href="#work">View my work <span>→</span></a>
-            <a class="btn-outline magnetic" href="#contact">Get in touch</a>
+            <a class="btn-outline magnetic" href="#message-form">Leave a message ↗</a>
           </div>
           <!-- ✏️ EDIT: data-count = your numbers (counters animate on scroll) -->
           <div class="stats" id="stats">
@@ -249,29 +249,85 @@
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section id="contact">
+    <section id="contact" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="contact-card reveal">
-          <span class="eyebrow">Contact</span>
-          <h2>Send me a message</h2>
-          <p>Tell me a little about what you have in mind. Your email app will open with your message ready to send.</p>
-          <form class="contact-form" id="contact-form">
-            <div class="form-row">
-              <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Jane Smith" required maxlength="100"></label>
-              <label>Your email<input name="email" type="email" autocomplete="email" placeholder="jane@example.com" required maxlength="160"></label>
+        <div class="contact-section-label reveal" aria-hidden="true">
+          <span>05 <span class="label-slash">/</span> GET IN TOUCH</span>
+          <span class="contact-label-line"></span>
+          <span>GOOD THINGS START WITH A HELLO</span>
+        </div>
+
+        <div class="contact-card contact-layout reveal">
+          <div class="contact-info">
+            <div class="contact-kicker"><span class="contact-kicker-dot"></span> LET'S CONNECT</div>
+            <h2 id="contact-heading">Have something<br><span>in mind?</span></h2>
+            <p class="contact-description">A new idea, a project, or just a friendly hello — whatever it is, I'd love to hear from you.</p>
+
+            <div class="contact-email-block">
+              <span class="contact-mail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <span class="contact-detail-label">SEND ME AN EMAIL</span>
+                <a class="contact-email-address" href="mailto:alexcondiman9@gmail.com">alexcondiman9@gmail.com <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-            <label>Subject<input name="subject" type="text" placeholder="Project inquiry" required maxlength="150"></label>
-            <label>Message<textarea name="message" rows="5" placeholder="Write your message here…" required maxlength="5000"></textarea></label>
-            <div class="contact-actions">
-              <button class="btn-primary magnetic" type="submit">✉️ Prepare message <span>→</span></button>
-              <a class="btn-outline magnetic" href="mailto:alexcondiman9@gmail.com">Email directly</a>
+            <button class="copy-email-button" id="copy-email" type="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.5"/></svg>
+              Copy email address
+            </button>
+            <p id="copy-status" role="status" aria-live="polite"></p>
+
+            <div class="contact-signoff">
+              <span class="contact-avatar" aria-hidden="true">AC</span>
+              <span><strong>Alex Condiman</strong><small>Developer &amp; designer</small></span>
+              <span class="contact-sparkle" aria-hidden="true">✳</span>
             </div>
-            <p class="form-note" id="form-status" role="status" aria-live="polite">This opens your default email app; it does not send anything without your confirmation.</p>
-          </form>
-          <div class="socials">
-            <a href="https://github.com/yourname" target="_blank" rel="noopener">GitHub ↗</a>
-            <a href="https://linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="https://x.com/yourname" target="_blank" rel="noopener">X / Twitter ↗</a>
+          </div>
+
+          <div class="contact-form-panel" id="message-form" tabindex="-1">
+            <div class="form-eyebrow"><span>YOUR TURN</span><span aria-hidden="true">✳</span></div>
+            <h3>Leave a message<span>.</span></h3>
+            <p class="form-intro">Tell me a little about what's on your mind.</p>
+
+            <!-- JavaScript prepares an email; the visitor sends it using their email app. -->
+            <form id="contact-form" action="mailto:alexcondiman9@gmail.com" method="post" enctype="text/plain">
+              <div class="contact-form-grid">
+                <div class="contact-field">
+                  <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="e.g. Jamie Cruz" maxlength="80" required>
+                </div>
+                <div class="contact-field">
+                  <label for="contact-email">Your email <span aria-hidden="true">*</span></label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="150" required>
+                </div>
+              </div>
+              <div class="contact-field">
+                <label for="contact-subject">Subject <span class="field-optional">(optional)</span></label>
+                <input id="contact-subject" name="subject" type="text" placeholder="What would you like to talk about?" maxlength="120">
+              </div>
+              <div class="contact-field contact-message-field">
+                <div class="field-label-row">
+                  <label for="contact-message">Your message <span aria-hidden="true">*</span></label>
+                  <span class="character-count" aria-hidden="true"><span id="message-count">0</span> / 2000</span>
+                </div>
+                <textarea id="contact-message" name="message" rows="5" maxlength="2000" placeholder="Hi Alex, I'd like to talk about..." aria-describedby="message-hint" required></textarea>
+                <span id="message-hint" class="sr-only">Maximum 2,000 characters.</span>
+              </div>
+              <button class="send-message-button" type="submit"><span>Open email draft</span><span class="send-arrow" aria-hidden="true">↗</span></button>
+              <p class="form-note">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10M6 10h12v10H6V10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                Your email app will open. Please send the message from there.
+              </p>
+              <div class="form-feedback" id="form-feedback" hidden>
+                <p id="message-status" role="status" aria-live="polite"></p>
+                <div class="draft-actions">
+                  <a id="open-draft-again" href="mailto:alexcondiman9@gmail.com">Open draft again ↗</a>
+                  <button id="copy-message" type="button">Copy message</button>
+                </div>
+              </div>
+            </form>
+            <noscript><p class="form-note">You can also email <a href="mailto:alexcondiman9@gmail.com">alexcondiman9@gmail.com</a> directly.</p></noscript>
           </div>
         </div>
       </div>
